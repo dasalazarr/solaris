@@ -3,9 +3,10 @@ import {c, f} from './tokens';
 import {VENTANA} from './fx';
 
 // El mismo menú que product/components/workspace/Shell.tsx.
-const NAV = ['Preguntar', 'Explorar', 'Huecos', 'Revisar'];
+const NAV = ['Inicio', 'Preguntar', 'Explorar', 'Huecos', 'Revisar'];
 const NAV_SECUNDARIO = ['Contrato', 'Registro'];
 const ICONO: Record<string, React.ReactNode> = {
+  Inicio: <path d="M3 9.5L10 3l7 6.5V17a1 1 0 01-1 1h-4v-5H8v5H4a1 1 0 01-1-1z" />,
   Preguntar: <path d="M3 4h14v10H8l-5 4z" />,
   Explorar: <><ellipse cx="10" cy="5" rx="7" ry="3" /><path d="M3 5v10c0 1.7 3 3 7 3s7-1.3 7-3V5M3 10c0 1.7 3 3 7 3s7-1.3 7-3" /></>,
   Huecos: <path d="M10 3l8 14H2zM10 8v4M10 14.6v.1" />,

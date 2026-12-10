@@ -2,7 +2,7 @@
 import {execFileSync} from 'node:child_process';
 import {rmSync} from 'node:fs';
 const filtros = process.argv.slice(2);
-const piezas = ['Cruza', 'Detecta', 'Firma', 'Pelicula'];
+const piezas = ['Cruza', 'Detecta', 'Firma', 'Pelicula', 'Calidad'];
 const formatos = ['16x9', '4x5'];
 // Reel comercial: 9:16 para TikTok e Instagram, 16:9 para LinkedIn y la web.
 const trabajos = [
