@@ -412,7 +412,7 @@ export const CierreReel: React.FC = () => {
         </div>
         <div style={{position: 'absolute', left: 0, right: 0, top: 1236, opacity: s, transform: `translateY(${(1 - s) * 18}px)`, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 22}}>
           <div style={{fontFamily: f.ui, fontSize: 36, color: 'rgba(255,255,255,.8)'}}>Para consultoras e implantadores de CRM</div>
-          <div style={{padding: '14px 30px', borderRadius: 99, background: c.solar, color: c.ink, fontFamily: f.ui, fontWeight: 700, fontSize: 34}}>Pide una demo · solaris.dasalazarr.com</div>
+          <div style={{padding: '14px 30px', borderRadius: 99, background: c.solar, color: c.ink, fontFamily: f.ui, fontWeight: 700, fontSize: 34}}>Pide una demo · illarium.com/solaris</div>
         </div>
         <div style={{position: 'absolute', top: 1420, left: 0, right: 0, textAlign: 'center', fontFamily: f.mono, fontSize: 21, color: 'rgba(255,255,255,.62)', opacity: tw(fr, 80, 104)}}>Caso ficticio · casos de prueba escritos a mano</div>
         <Sfx n="boom" at={0} v={0.36} />
@@ -433,7 +433,7 @@ export const CierreReel: React.FC = () => {
         <div style={{marginTop: reel ? 64 : 48, opacity: s, transform: `translateY(${(1 - s) * 18}px)`, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18}}>
           <div style={{fontFamily: f.ui, fontSize: reel ? 38 : 34, color: 'rgba(255,255,255,.8)'}}>Para consultoras e implantadores de CRM</div>
           <Logo size={reel ? 62 : 54} />
-          <div style={{marginTop: 6, padding: '14px 30px', borderRadius: 99, background: c.solar, color: c.ink, fontFamily: f.ui, fontWeight: 700, fontSize: reel ? 34 : 28}}>Pide una demo · solaris.dasalazarr.com</div>
+          <div style={{marginTop: 6, padding: '14px 30px', borderRadius: 99, background: c.solar, color: c.ink, fontFamily: f.ui, fontWeight: 700, fontSize: reel ? 34 : 28}}>Pide una demo · illarium.com/solaris</div>
         </div>
       </div>
       <div style={{position: 'absolute', bottom: reel ? 470 : 38, left: 0, right: 0, textAlign: 'center', fontFamily: f.mono, fontSize: reel ? 22 : 18, color: 'rgba(255,255,255,.62)', opacity: tw(fr, 60, 84)}}>Caso ficticio · casos de prueba escritos a mano</div>

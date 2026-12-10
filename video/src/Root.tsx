@@ -9,6 +9,9 @@ import {DUR_FIRMA, Firma} from './Firma';
 import {DUR_PLANTILLA, Plantilla} from './Plantilla';
 import {Companero, CierreReel, ContratoEscena, DUR_CIERRE_REEL, DUR_CONTRATO, DUR_DECIDE, DUR_GANCHO, DUR_REGLA, Decide, Gancho, Regla} from './Reel';
 import {Apertura, Capitulo, Cierre, DUR_APERTURA, DUR_CAPITULO, DUR_CIERRE, DUR_PROBLEMA, Problema} from './Titulos';
+import {CruzaCalidad, DUR_CRUZA_CALIDAD, DUR_PROBLEMA_CALIDAD, ProblemaCalidad} from './CalidadCruza';
+import {DUR_DETECTA_CALIDAD, DetectaCalidad} from './CalidadDetecta';
+import {DUR_FIRMA_CALIDAD, FirmaCalidad} from './CalidadFirma';
 
 const SOLAPE = 12;
 
@@ -42,6 +45,18 @@ const Montaje: React.FC<{planos: Plano[]; sobre?: React.ReactNode}> = ({planos, 
 
 const PIEZAS: Record<string, Plano[]> = {
   Pelicula: [{dur: DUR_APERTURA, el: <Apertura />}, {dur: DUR_PROBLEMA, el: <Problema />}, CAP1, CRUZA, CAP2, DETECTA, CAP3, FIRMA, CIERRE],
+  // La misma película con el proceso de calidad y exportación (agro), para la pieza de ADR-0037.
+  Calidad: [
+    {dur: DUR_APERTURA, el: <Apertura problema="Cada cadena y cada país piden algo distinto." tesis="Solaris lo revisa *antes de cargar.*" anchoTesis={1760} />},
+    {dur: DUR_PROBLEMA_CALIDAD, el: <ProblemaCalidad />},
+    CAP1,
+    {dur: DUR_CRUZA_CALIDAD, el: <CruzaCalidad />},
+    CAP2,
+    {dur: DUR_DETECTA_CALIDAD, el: <DetectaCalidad />},
+    CAP3,
+    {dur: DUR_FIRMA_CALIDAD, el: <FirmaCalidad />},
+    {dur: DUR_CIERRE, el: <Cierre titulo="Revisado *antes de cargar.*" sub="Firma quien dice tu manual." />},
+  ],
   Cruza: [CAP1, CRUZA, CIERRE],
   Detecta: [CAP2, DETECTA, CIERRE],
   Firma: [CAP3, FIRMA, CIERRE],

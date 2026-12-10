@@ -108,3 +108,4 @@ Otros ficheros de la wiki: [logs.md](logs.md) (log cronológico) · [skill-impac
 | [ADR-0025](../docs/decisiones/0025-demo-guiada-y-formulario-corto.md) | La demo pública guía el primer minuto y cierra con un formulario corto | validating | landing-steward |
 | [ADR-0026](../docs/decisiones/0026-vertical-cfo-pyme.md) | Vertical CFO PYME: concierge fuera del producto y plantilla ficticia, con un operador lineal en el motor | proposed | product |
 | [ADR-0031](../docs/decisiones/0031-convencion-utm.md) | Convención de UTM para los enlaces de las piezas de contenido | validating | product |
+| [ADR-0037](../docs/decisiones/0037-pieza-calidad-por-enlace-directo.md) | Pieza de calidad y exportación por enlace directo, fuera de la portada | accepted | product |

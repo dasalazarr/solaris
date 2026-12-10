@@ -5,7 +5,12 @@ import {Entorno, Eyebrow, Fondo, Leyendas, Logo, SolGrande, SUAVE, Sfx, Titular,
 import {documentos} from './datos';
 
 export const DUR_APERTURA = 220;
-export const Apertura: React.FC = () => {
+/** Luz → problema → tesis. La tesis lleva su palabra clave entre asteriscos. */
+export const Apertura: React.FC<{problema?: string; tesis?: string; anchoTesis?: number}> = ({
+  problema = 'Las empresas no necesitan más chatbots.',
+  tesis = 'Necesitan que sus procesos tengan *contrato.*',
+  anchoTesis = 1500,
+}) => {
   const fr = useCurrentFrame();
   const {vertical} = useFormato();
   const sol = tw(fr, 4, 70);
@@ -17,10 +22,10 @@ export const Apertura: React.FC = () => {
       <SolGrande p={sol * (1 - sube * 0.75)} y={0.3 - sube * 0.04} r={vertical ? 96 : 84} fuerza={1 - sube * 0.5} />
       <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', padding: 70}}>
         <div style={{position: 'absolute', left: 70, right: 70, top: vertical ? '50%' : '52%', display: 'flex', justifyContent: 'center'}}>
-          <Titular texto="Las empresas no necesitan más chatbots." de={34} a={112} size={size} ancho={vertical ? 900 : 1500} />
+          <Titular texto={problema} de={34} a={112} size={size} ancho={vertical ? 900 : 1500} />
         </div>
         <div style={{position: 'absolute', left: 70, right: 70, top: vertical ? '48%' : '50%', display: 'flex', justifyContent: 'center'}}>
-          <Titular texto="Necesitan que sus procesos tengan *contrato.*" de={124} size={size + 8} ancho={vertical ? 900 : 1500} />
+          <Titular texto={tesis} de={124} size={size + 8} ancho={vertical ? 900 : anchoTesis} />
         </div>
       </AbsoluteFill>
       <Sfx n="boom" at={2} v={0.42} />
@@ -29,7 +34,7 @@ export const Apertura: React.FC = () => {
   );
 };
 
-const HOJAS = [
+export const HOJAS = [
   {x: 0.16, y: 0.66, z: -120, r: -9, ry: 16},
   {x: 0.34, y: 0.5, z: -420, r: 5, ry: 10},
   {x: 0.5, y: 0.7, z: 40, r: -2, ry: -3},
@@ -113,7 +118,7 @@ export const Capitulo: React.FC<{n: string; palabra: string; titulo: string}> = 
 };
 
 export const DUR_CIERRE = 170;
-export const Cierre: React.FC = () => {
+export const Cierre: React.FC<{titulo?: string; sub?: string}> = ({titulo = 'Procesos *con contrato.*', sub = 'Nada se aprueba a ciegas.'}) => {
   const fr = useCurrentFrame();
   const {vertical} = useFormato();
   const s = useResorte(70, 20);
@@ -123,13 +128,13 @@ export const Cierre: React.FC = () => {
       <Fondo luz={0.9} y={0.5} />
       <SolGrande p={sol * 0.28} y={0.42} r={190} fuerza={0.75} />
       <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', padding: 60, textAlign: 'center', transform: 'translateY(-30px)'}}>
-        <Titular texto="Procesos *con contrato.*" de={4} size={vertical ? 118 : 136} ancho={vertical ? 940 : 1600} />
+        <Titular texto={titulo} de={4} size={vertical ? 118 : 136} ancho={vertical ? 940 : 1600} />
         <div style={{marginTop: 22}}>
-          <Titular texto="Nada se aprueba a ciegas." de={26} size={vertical ? 50 : 52} peso={400} color="rgba(255,255,255,.76)" paso={2} />
+          <Titular texto={sub} de={26} size={vertical ? 50 : 52} peso={400} color="rgba(255,255,255,.76)" paso={2} />
         </div>
         <div style={{marginTop: 66, opacity: s, transform: `translateY(${(1 - s) * 18}px)`, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16}}>
           <Logo size={vertical ? 58 : 54} />
-          <div style={{fontFamily: f.mono, fontSize: 21, color: 'rgba(255,255,255,.6)'}}>un producto de Illarium · solaris.dasalazarr.com</div>
+          <div style={{fontFamily: f.mono, fontSize: 21, color: 'rgba(255,255,255,.6)'}}>un producto de Illarium · illarium.com/solaris</div>
         </div>
       </div>
       <div style={{position: 'absolute', bottom: 38, left: 0, right: 0, textAlign: 'center', fontFamily: f.mono, fontSize: 18, color: 'rgba(255,255,255,.62)', opacity: tw(fr, 60, 84)}}>Caso ficticio con datos de muestra</div>

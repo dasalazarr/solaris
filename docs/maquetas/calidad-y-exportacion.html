@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Solaris · Calidad y exportación (maqueta)</title>
+<meta name="description" content="Maqueta para revisión: Solaris para calidad y exportación en la industria agroalimentaria, con un caso ficticio y datos de muestra.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Tokens: docs/marca.md. «crema» es nuevo y solo es una propuesta para secciones alternas. */
+  :root {
+    color-scheme: light;
+    --ink: #0d0f14;
+    --ink-2: #151821;
+    --sheet: #fbfaf7;
+    --crema: #f4efe4;
+    --white: #ffffff;
+    --muted: rgba(13, 15, 20, .66);
+    --soft: rgba(13, 15, 20, .62);
+    --line: rgba(13, 15, 20, .10);
+    --solar: #f2b544;
+    --solar-hover: #f6c565;
+    --solar-ink: #8a5a00;
+    --solar-soft: #fbecc9;
+    --salvia: #e3eedf;
+    --salvia-ink: #1e6b3a;
+    --arcilla: #f6e1d8;
+    --arcilla-ink: #8c2a1f;
+    --niebla: #dfe8f3;
+    --niebla-ink: #23476e;
+    --hl: rgba(242, 181, 68, .62);
+    --hl-dark: rgba(242, 181, 68, .42);
+    --ease: cubic-bezier(.2, .7, .2, 1);
+    --sans: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif;
+    --serif: 'Newsreader', Georgia, serif;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--sheet);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  img, svg { display: block; }
+  a { color: inherit; }
+  p { margin: 0; }
+  h1, h2, h3 { margin: 0; font-weight: 600; text-wrap: balance; }
+  :focus-visible { outline: 2px solid var(--solar-ink); outline-offset: 2px; border-radius: 6px; }
+  .dark :focus-visible { outline-color: var(--solar); }
+
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+  .skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: #fff; padding: 10px 14px; border-radius: 8px; z-index: 50; }
+  .skip:focus { left: 16px; }
+
+  /* Aviso de maqueta: no forma parte del diseño propuesto. */
+  .strip {
+    background: var(--niebla); color: var(--niebla-ink);
+    font-size: 13px; text-align: center; padding: 8px 16px; line-height: 1.4;
+  }
+
+  /* Navegación */
+  .nav {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(251, 250, 247, .88);
+    backdrop-filter: saturate(1.4) blur(10px);
+    -webkit-backdrop-filter: saturate(1.4) blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .brand b { font-weight: 600; font-size: 19px; letter-spacing: -.02em; }
+  .by { font-family: var(--mono); font-size: 11.5px; color: var(--soft); }
+
+  /* Botones */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 48px; padding: 12px 22px; border-radius: 999px;
+    font: 600 16px/1.2 var(--sans); text-decoration: none; cursor: pointer;
+    border: 1px solid transparent;
+    transition: background-color .2s var(--ease), border-color .2s var(--ease), transform .2s var(--ease);
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-solar { background: var(--solar); color: var(--ink); }
+  .btn-solar:hover { background: var(--solar-hover); }
+  .btn-ghost { border-color: rgba(13, 15, 20, .2); color: var(--ink); background: transparent; }
+  .btn-ghost:hover { background: rgba(13, 15, 20, .04); }
+  .btn-ghost-dark { border-color: rgba(255, 255, 255, .3); color: #fff; }
+  .btn-ghost-dark:hover { background: rgba(255, 255, 255, .06); }
+  .btn-sm { min-height: 40px; padding: 8px 16px; font-size: 14.5px; }
+
+  /* Titulares y la firma: el giro en serif cursiva con la barra de evidencia */
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 14.5px; font-weight: 500; color: var(--solar-ink);
+  }
+  .eyebrow::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--solar); flex: none; }
+  .dark .eyebrow { color: var(--solar); }
+
+  h1 {
+    font-size: clamp(38px, 5.6vw, 70px); line-height: 1.04; letter-spacing: -.03em;
+    max-width: 17ch; margin: 20px auto 0;
+  }
+  h2 { font-size: clamp(31px, 4.2vw, 50px); line-height: 1.06; letter-spacing: -.028em; margin-top: 14px; }
+  .giro, .hl {
+    background-image: linear-gradient(var(--hl), var(--hl));
+    background-repeat: no-repeat; background-position: 0 88%; background-size: 0% .42em;
+    -webkit-box-decoration-break: clone; box-decoration-break: clone;
+    transition: background-size .7s var(--ease) .2s;
+  }
+  .giro { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.012em; padding: 0 .03em; }
+  .giro.is-lit, .hl.is-lit { background-size: 100% .42em; }
+  .dark .giro { background-image: linear-gradient(var(--hl-dark), var(--hl-dark)); }
+  .lead { font-size: clamp(17px, 1.6vw, 19.5px); color: var(--muted); max-width: 640px; }
+
+  section { padding: 112px 0; }
+  .center { text-align: center; }
+  .center .lead { margin-left: auto; margin-right: auto; }
+
+  /* Hero */
+  .hero { padding: 76px 0 96px; }
+  .hero .lead { margin-top: 22px; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 32px; }
+  .proof { margin-top: 18px; font-size: 13.5px; color: var(--soft); }
+  .proof::before { content: ''; display: inline-block; vertical-align: middle; width: 6px; height: 6px; margin: -2px 8px 0 0; border-radius: 50%; background: var(--solar); }
+  [id] { scroll-margin-top: 84px; }
+
+  /* Ventana de producto (reconstruida con el menú real y los datos de la plantilla agro) */
+  .win {
+    margin: 60px auto 0; max-width: 1120px; text-align: left;
+    background: var(--white); border: 1px solid rgba(13, 15, 20, .12); border-radius: 18px; overflow: hidden;
+    box-shadow: 0 50px 120px -60px rgba(13, 15, 20, .38), 0 60px 160px -70px rgba(242, 181, 68, .45);
+  }
+  .win-bar {
+    display: flex; align-items: center; gap: 12px; padding: 10px 14px;
+    background: #f6f5f1; border-bottom: 1px solid var(--line); font-size: 12.5px;
+  }
+  .dots { display: flex; gap: 6px; flex: none; }
+  .dots i { width: 10px; height: 10px; border-radius: 50%; background: rgba(13, 15, 20, .14); }
+  .win-title { flex: 1; display: flex; justify-content: center; min-width: 0; }
+  .win-title span {
+    font-family: var(--mono); font-size: 11.5px; color: var(--soft);
+    background: var(--white); border: 1px solid var(--line); border-radius: 8px; padding: 3px 10px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
+  }
+  .env {
+    flex: none; font-size: 12px; font-weight: 600; color: var(--solar-ink);
+    background: var(--solar-soft); border-radius: 999px; padding: 3px 10px; white-space: nowrap;
+  }
+  .win-body { display: grid; grid-template-columns: 184px minmax(0, 1fr) minmax(0, 1.12fr); min-height: 540px; }
+  .side { border-right: 1px solid var(--line); padding: 16px 10px; background: var(--sheet); }
+  .side .mini { display: flex; align-items: center; gap: 8px; padding: 4px 8px 16px; font-weight: 600; font-size: 14.5px; }
+  .side ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  .side li { display: flex; align-items: center; gap: 9px; padding: 7px 9px; border-radius: 9px; font-size: 13.5px; color: var(--soft); }
+  .side li svg { width: 15px; height: 15px; flex: none; }
+  .side li.on { background: var(--white); color: var(--ink); font-weight: 600; box-shadow: 0 0 0 1px var(--line), 0 4px 14px -10px rgba(13, 15, 20, .3); }
+  .side hr { border: 0; border-top: 1px solid var(--line); margin: 10px 8px; }
+
+  .list { padding: 18px 16px; border-right: 1px solid var(--line); }
+  .list-head { padding: 0 6px 12px; }
+  .list-head h3 { font-size: 15.5px; letter-spacing: -.01em; }
+  .list-head p { font-size: 13px; color: var(--soft); margin-top: 2px; }
+  .rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .row {
+    width: 100%; display: grid; gap: 5px; text-align: left; cursor: pointer;
+    padding: 12px; border-radius: 12px; border: 1px solid transparent; background: transparent;
+    font: inherit; color: inherit;
+    transition: background-color .2s var(--ease), border-color .2s var(--ease), box-shadow .2s var(--ease);
+  }
+  .row:hover { background: rgba(13, 15, 20, .03); }
+  .row[aria-pressed="true"] { background: var(--white); border-color: rgba(13, 15, 20, .14); box-shadow: 0 10px 26px -18px rgba(13, 15, 20, .45); }
+  .row-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .row-title { font-size: 14.5px; font-weight: 600; line-height: 1.35; }
+  .row-meta { font-size: 12.5px; color: var(--soft); line-height: 1.4; }
+  .id { font-family: var(--mono); font-size: .92em; }
+  .chip { flex: none; font-size: 11.5px; font-weight: 600; border-radius: 999px; padding: 2px 9px; white-space: nowrap; line-height: 1.6; }
+  .chip.incumple { background: var(--arcilla); color: var(--arcilla-ink); }
+  .chip.vence { background: var(--solar-soft); color: var(--solar-ink); }
+  .chip.conforme { background: var(--salvia); color: var(--salvia-ink); }
+  .chip.piloto { background: var(--niebla); color: var(--niebla-ink); }
+  .chip.hoy { background: var(--salvia); color: var(--salvia-ink); }
+
+  .evid { padding: 20px 22px 22px; background: var(--sheet); display: grid; align-content: start; gap: 18px; transition: opacity .18s var(--ease); }
+  .evid.is-changing { opacity: .25; }
+  .rule-line { font-size: 13px; color: var(--soft); }
+  .rule-line strong { display: block; color: var(--ink); font-size: 15px; font-weight: 600; margin-top: 2px; letter-spacing: -.005em; }
+  .label { font-size: 12.5px; font-weight: 600; color: var(--soft); margin-bottom: 8px; }
+  .quote { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .quote + .quote { margin-top: 8px; }
+  .src { display: flex; align-items: center; gap: 7px; font-family: var(--mono); font-size: 11.5px; color: var(--soft); margin-bottom: 7px; overflow-wrap: anywhere; }
+  .src svg { width: 13px; height: 13px; flex: none; }
+  .quote q { quotes: none; font-family: var(--serif); font-size: 17px; line-height: 1.5; color: var(--ink); display: block; }
+  .quote.doc q { font-size: 15.5px; }
+  .action { border-top: 1px dashed rgba(13, 15, 20, .18); padding-top: 16px; display: grid; gap: 10px; }
+  .action .fake-btn {
+    justify-self: start; font-size: 14px; font-weight: 600; padding: 9px 16px; border-radius: 999px;
+    background: rgba(13, 15, 20, .06); color: rgba(13, 15, 20, .5); border: 1px solid var(--line);
+  }
+  .hold { display: inline-flex; align-items: center; gap: 8px; justify-self: start; font-size: 13px; font-weight: 600; border-radius: 999px; padding: 5px 12px; }
+  .hold.wait { background: var(--solar-soft); color: var(--solar-ink); }
+  .hold.ok { background: var(--salvia); color: var(--salvia-ink); }
+  .hold svg { width: 14px; height: 14px; }
+  .win-foot { font-size: 14px; color: var(--soft); text-align: center; margin-top: 18px; }
+
+  /* El problema */
+  .tint { background: var(--crema); }
+  .cards3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 48px; }
+  .card { background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: 26px; display: grid; gap: 10px; align-content: start; }
+  .card h3 { font-size: 19.5px; letter-spacing: -.015em; line-height: 1.25; }
+  .card p { color: var(--muted); font-size: 16px; }
+  .card .src { margin: 6px 0 0; }
+  .after { margin-top: 36px; font-size: clamp(19px, 2vw, 23px); letter-spacing: -.01em; }
+  .after em { font-family: var(--serif); font-style: italic; }
+
+  /* Cómo funciona */
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 56px; counter-reset: paso; }
+  .step { border-top: 1px solid rgba(13, 15, 20, .16); padding-top: 22px; display: grid; gap: 10px; align-content: start; }
+  .step .n { font-family: var(--serif); font-style: italic; font-size: 40px; line-height: 1; color: var(--solar-ink); }
+  .step h3 { font-size: 20px; letter-spacing: -.015em; }
+  .step p { color: var(--muted); font-size: 16px; }
+
+  /* Confianza */
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 52px; }
+  .tile { background: var(--white); border: 1px solid var(--line); border-radius: 20px; padding: 30px; display: grid; gap: 12px; align-content: start; }
+  .tile h3 { font-size: 21px; letter-spacing: -.018em; }
+  .tile p { color: var(--muted); font-size: 16px; }
+  .tile .art { margin-top: 8px; }
+  .cite {
+    display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px;
+    background: var(--solar-soft); color: var(--solar-ink); border-radius: 8px; padding: 6px 10px;
+  }
+  .rulecard { font-family: var(--serif); font-size: 16.5px; line-height: 1.5; background: var(--sheet); border-left: 3px solid var(--solar); border-radius: 4px 10px 10px 4px; padding: 10px 14px; }
+
+  /* Hoy y en tu piloto */
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 48px; text-align: left; }
+  .two .card { padding: 30px; }
+  .two .chip { justify-self: start; font-size: 12.5px; padding: 4px 12px; }
+  .two h3 { font-size: 22px; }
+
+  /* Quién hay detrás */
+  .who { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 40px; align-items: center; max-width: 880px; margin: 0 auto; }
+  .avatar {
+    width: 168px; height: 168px; border-radius: 50%; border: 1.5px dashed rgba(13, 15, 20, .28);
+    display: grid; place-items: center; background: var(--crema); position: relative;
+  }
+  .avatar span { font-family: var(--serif); font-style: italic; font-size: 52px; color: var(--solar-ink); }
+  .avatar small { position: absolute; bottom: -26px; left: 0; right: 0; text-align: center; font-size: 12px; color: var(--soft); }
+  .who h2 { font-size: clamp(28px, 3.4vw, 40px); }
+  .who p { color: var(--muted); margin-top: 14px; max-width: 58ch; }
+  .who .sign { font-size: 14px; color: var(--soft); margin-top: 16px; }
+  .todo { color: var(--niebla-ink); background: var(--niebla); border-radius: 6px; padding: 1px 6px; font-size: .9em; }
+
+  /* Cierre */
+  .dark { background: var(--ink); color: #fff; }
+  .closing {
+    background:
+      radial-gradient(60% 55% at 50% 0%, rgba(242, 181, 68, .16), transparent 70%),
+      radial-gradient(40% 40% at 10% 10%, rgba(75, 58, 168, .14), transparent 70%),
+      var(--ink);
+    padding: 120px 0 104px;
+  }
+  .closing .sun { margin: 0 auto 26px; filter: drop-shadow(0 0 22px rgba(242, 181, 68, .55)); }
+  .closing .lead { color: rgba(255, 255, 255, .76); }
+  .fine { margin: 44px auto 0; max-width: 620px; font-size: 13.5px; color: rgba(255, 255, 255, .62); }
+  footer { border-top: 1px solid rgba(255, 255, 255, .08); padding: 28px 0 40px; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13.5px; color: rgba(255, 255, 255, .62); }
+  footer nav { display: flex; gap: 18px; }
+  footer a { text-decoration: none; }
+  footer a:hover { color: #fff; }
+
+  @media (max-width: 980px) {
+    .win-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+    .side { display: none; }
+  }
+  @media (max-width: 760px) {
+    section { padding: 76px 0; }
+    .hero { padding: 52px 0 72px; }
+    .win { margin-top: 44px; border-radius: 14px; }
+    .win-body { grid-template-columns: 1fr; min-height: 0; }
+    .list { border-right: 0; border-bottom: 1px solid var(--line); padding: 14px 10px; }
+    .evid { padding: 18px 14px; }
+    .dots { display: none; }
+    .cards3, .steps, .grid2, .two { grid-template-columns: 1fr; }
+    .steps { gap: 28px; margin-top: 40px; }
+    .who { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 44px; }
+    .who p { margin-left: auto; margin-right: auto; }
+    .avatar { width: 128px; height: 128px; }
+    .avatar span { font-size: 40px; }
+    .by { display: none; }
+  }
+  @media (max-width: 600px) {
+    .wrap { padding: 0 16px; }
+    .ctas .btn { width: 100%; }
+    .tile, .card, .two .card { padding: 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .giro, .hl { transition: none; background-size: 100% .42em; }
+    .evid, .row, .btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<p class="strip">Maqueta para revisión, sin publicar. Empresa, cadenas, entidades y personas son ficticias; los datos son de muestra.</p>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Solaris, inicio">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="#F2B544" stroke-opacity=".55" stroke-width="1"/><circle cx="13" cy="13" r="7.5" fill="#F2B544"/></svg>
+      <b>Solaris</b>
+      <span class="by">un producto de Illarium</span>
+    </a>
+    <a class="btn btn-solar btn-sm" href="#demo">Pedir una demo</a>
+  </div>
+</header>
+
+<main id="main">
+  <!-- 1 · Hero -->
+  <section class="hero center" id="top" aria-labelledby="h1">
+    <div class="wrap">
+      <p class="eyebrow">Para calidad y exportación en la industria agroalimentaria</p>
+      <h1 id="h1">Lo que pide cada cadena y cada país, <span class="giro">revisado antes de cargar.</span></h1>
+      <p class="lead">Certificados que vencen, fichas hechas contra una especificación antigua, expediciones sin su certificado sanitario. Solaris los cruza con tu manual de calidad, te enseña la página exacta y espera la firma de quien corresponde.</p>
+      <div class="ctas">
+        <a class="btn btn-solar" href="#caso">Ver el caso de una conservera <span aria-hidden="true">↓</span></a>
+        <a class="btn btn-ghost" href="#demo">Pedir una demo de 15 minutos</a>
+      </div>
+      <p class="proof">Caso ficticio con datos de muestra: Conservas Ficticias Zalduna</p>
+
+      <!-- Ventana de producto -->
+      <div class="win" id="caso" role="group" aria-label="Demostración de Solaris con datos de muestra: huecos del proceso de calidad y exportación">
+        <div class="win-bar">
+          <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="win-title"><span>solaris · caso de muestra · Calidad y exportación</span></div>
+          <span class="env">Datos de muestra</span>
+        </div>
+        <div class="win-body">
+          <aside class="side" aria-hidden="true">
+            <div class="mini">
+              <svg width="18" height="18" viewBox="0 0 26 26"><circle cx="13" cy="13" r="12" fill="none" stroke="#F2B544" stroke-opacity=".55" stroke-width="1"/><circle cx="13" cy="13" r="7.5" fill="#F2B544"/></svg>
+              Solaris
+            </div>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Preguntar</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>Explorar</li>
+              <li class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>Huecos</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Revisar</li>
+            </ul>
+            <hr>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Contrato</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 22h2a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v3"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><circle cx="8" cy="16" r="6"/><path d="M9.5 17.5 8 16.25V14"/></svg>Registro</li>
+            </ul>
+          </aside>
+
+          <div class="list">
+            <div class="list-head">
+              <h3>Huecos</h3>
+              <p>Lo que incumple, vence o falta, con su fuente</p>
+            </div>
+            <ul class="rows" id="rows">
+              <li><button class="row" type="button" data-i="0" aria-pressed="true" aria-controls="evid">
+                <span class="row-top"><span class="row-title">Expedición a Canadá sin certificado sanitario</span><span class="chip incumple">Incumple</span></span>
+                <span class="row-meta"><span class="id">EXP-2611-07</span> · carga el 10/11 · país del anexo B</span>
+              </button></li>
+              <li><button class="row" type="button" data-i="1" aria-pressed="false" aria-controls="evid">
+                <span class="row-top"><span class="row-title">Ficha del pimiento hecha contra la versión 3</span><span class="chip incumple">Incumple</span></span>
+                <span class="row-meta"><span class="id">REF-101</span> · la Cadena Ficticia Norte va por la versión 4</span>
+              </button></li>
+              <li><button class="row" type="button" data-i="2" aria-pressed="false" aria-controls="evid">
+                <span class="row-top"><span class="row-title">IFS Food vence el 22/11, sin auditoría pedida</span><span class="chip vence">Vence</span></span>
+                <span class="row-meta">Registro de certificados · fila 1</span>
+              </button></li>
+              <li><button class="row" type="button" data-i="3" aria-pressed="false" aria-controls="evid">
+                <span class="row-top"><span class="row-title">Dossier de la D.O. sin suplente</span><span class="chip incumple">Incumple</span></span>
+                <span class="row-meta">Quien lo lleva se jubila en 2027</span>
+              </button></li>
+              <li><button class="row" type="button" data-i="4" aria-pressed="false" aria-controls="evid">
+                <span class="row-top"><span class="row-title">Expedición a México con su certificado</span><span class="chip conforme">Conforme</span></span>
+                <span class="row-meta"><span class="id">EXP-2611-03</span> · <span class="id">CSE-2611-03</span> adjunto</span>
+              </button></li>
+            </ul>
+          </div>
+
+          <div class="evid" id="evid" aria-live="polite">
+            <!-- Estado inicial sin JavaScript: el primer hueco -->
+            <p class="rule-line">Regla del manual · <span class="id">R-AGR-03</span><strong>Certificado sanitario en expediciones al anexo B</strong></p>
+            <div>
+              <p class="label">Lo que exige tu manual</p>
+              <div class="quote"><p class="src">Manual de calidad y exportación v3 · apartado 5 · pág. 8</p><q>Ninguna expedición a un país del anexo B <span class="hl">se carga sin su certificado sanitario de exportación</span> adjunto al expediente.</q></div>
+            </div>
+            <div>
+              <p class="label">Lo que dicen tus documentos</p>
+              <div class="quote doc"><p class="src">Plan de expediciones de noviembre de 2026 · pág. 1</p><q>EXP-2611-07. Destino: Canadá (anexo B). Carga: 10/11/2026. Documentos: factura proforma y lista de bultos.</q></div>
+            </div>
+            <div class="action">
+              <span class="fake-btn" aria-hidden="true">Confirmar la carga al transportista</span>
+              <span class="hold wait">Retenida hasta que firme: Responsable de exportación</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="win-foot">Pulsa cada aviso para ver la página que lo exige.</p>
+    </div>
+  </section>
+
+  <!-- 2 · El problema -->
+  <section class="tint" aria-labelledby="h-problema">
+    <div class="wrap">
+      <p class="eyebrow">El problema</p>
+      <h2 id="h-problema">El lote está bien.<br><span class="giro">El fallo, en otro documento.</span></h2>
+      <div class="cards3">
+        <article class="card">
+          <h3>Un certificado que vence</h3>
+          <p>La fecha está en el registro. La auditoría de renovación, sin pedir.</p>
+          <p class="src">Registro de certificados · fila 1</p>
+        </article>
+        <article class="card">
+          <h3>Una ficha que se quedó atrás</h3>
+          <p>La cadena publicó la versión 4 en septiembre. La ficha sigue hecha contra la 3.</p>
+          <p class="src">Especificación de la cadena · pág. 1</p>
+        </article>
+        <article class="card">
+          <h3>Un dossier que conoce una persona</h3>
+          <p>Quien lo lleva se jubila. En la matriz, el suplente está «sin designar».</p>
+          <p class="src">Matriz de responsables · fila 3</p>
+        </article>
+      </div>
+      <p class="after">Ninguno se ve mirando un documento. Se ve <em>cruzándolos.</em></p>
+    </div>
+  </section>
+
+  <!-- 3 · Cómo funciona -->
+  <section aria-labelledby="h-como">
+    <div class="wrap">
+      <p class="eyebrow">Cómo funciona</p>
+      <h2 id="h-como">Tu manual dice qué vigilar.<br><span class="giro">Firma una persona.</span></h2>
+      <div class="steps">
+        <div class="step">
+          <span class="n" aria-hidden="true">1</span>
+          <h3>Lee tus documentos</h3>
+          <p>Manual de calidad, registro de certificados, especificaciones de cada cadena, fichas técnicas y plan de expediciones.</p>
+        </div>
+        <div class="step">
+          <span class="n" aria-hidden="true">2</span>
+          <h3>Los cruza con tus reglas</h3>
+          <p>Las reglas salen de tu manual y se escriben una vez, contigo. Se comprueban siempre igual, sin interpretar.</p>
+        </div>
+        <div class="step">
+          <span class="n" aria-hidden="true">3</span>
+          <h3>Te enseña la página y espera la firma</h3>
+          <p>Cada aviso lleva el fragmento exacto. Ninguna acción sale de Solaris sin la firma del rol que pide tu manual.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · Confianza -->
+  <section class="tint" aria-labelledby="h-confianza">
+    <div class="wrap">
+      <p class="eyebrow">Confianza</p>
+      <h2 id="h-confianza">Confiar tu calidad a un programa<br><span class="giro">no debería ser un acto de fe.</span></h2>
+      <div class="grid2">
+        <article class="tile">
+          <h3>Cada aviso, con su página</h3>
+          <p>Documento, página y fragmento literal. Si no hay fuente, lo dice: «no consta».</p>
+          <div class="art"><span class="cite">Manual v3 · apartado 5 · pág. 8</span></div>
+        </article>
+        <article class="tile">
+          <h3>Las reglas son las de tu manual</h3>
+          <p>Las escribimos contigo, con tus palabras. Solaris no se inventa normas ni te dice qué exige cada país.</p>
+          <div class="art"><p class="rulecard">Una expedición a un país del anexo B no se carga sin su certificado sanitario de exportación.</p></div>
+        </article>
+        <article class="tile">
+          <h3>Nada sale sin firma</h3>
+          <p>Firma quien dice tu manual: calidad, exportación o gerencia. Queda registrado quién firmó, cuándo y qué texto aprobó.</p>
+          <div class="art"><span class="hold wait">Pendiente de firma: Dirección de Calidad</span></div>
+        </article>
+        <article class="tile">
+          <h3>Tus documentos, en tu empresa</h3>
+          <p>En el piloto, Solaris se instala en tus equipos y trabaja sin salir a internet. La demo solo usa datos de muestra.</p>
+          <div class="art"><span class="chip piloto">En tu piloto</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · Hoy y en tu piloto -->
+  <section class="center" aria-labelledby="h-hoy">
+    <div class="wrap">
+      <p class="eyebrow">Sin prometer de más</p>
+      <h2 id="h-hoy">Hoy, una demo.<br><span class="giro">Después, tu proceso.</span></h2>
+      <div class="two">
+        <article class="card">
+          <span class="chip hoy">Hoy · demo con datos de muestra</span>
+          <h3>Una conservera ficticia, en 15 minutos</h3>
+          <p>Seis documentos, cinco reglas de su manual y los avisos que has visto arriba. Recorremos cada uno con su página.</p>
+        </article>
+        <article class="card">
+          <span class="chip piloto">En tu piloto</span>
+          <h3>Tus documentos y tus reglas</h3>
+          <p>Empezamos escribiendo contigo las cinco reglas que más te preocupan, sin subir ningún documento. Después, Solaris se instala en tu empresa.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · Quién hay detrás -->
+  <section class="tint" aria-labelledby="h-quien">
+    <div class="wrap">
+      <div class="who">
+        <div class="avatar" role="img" aria-label="Espacio para la foto de Diego Salazar"><span aria-hidden="true">DS</span><small>Foto pendiente</small></div>
+        <div>
+          <p class="eyebrow">Quién hay detrás</p>
+          <h2 id="h-quien">Diego Salazar, desde Pamplona.</h2>
+          <p>Construyo Solaris con Illarium. Antes de enseñarte nada, prefiero entender cómo lleváis hoy los certificados, las cadenas y las expediciones. Si Solaris no encaja, te lo digo. <span class="todo">[Una línea de trayectoria: pendiente]</span></p>
+          <p class="sign">Illarium · Pamplona, Navarra</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · Cierre -->
+  <section class="dark closing center" id="demo" aria-labelledby="h-cierre">
+    <div class="wrap">
+      <svg class="sun" width="46" height="46" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="#F2B544" stroke-opacity=".55" stroke-width="1"/><circle cx="13" cy="13" r="7.5" fill="#F2B544"/></svg>
+      <h2 id="h-cierre">¿Lo vemos con un caso<br><span class="giro">como el tuyo?</span></h2>
+      <p class="lead" style="margin-top:18px">Quince minutos, por videollamada o en tu empresa. Con datos de muestra y sin compromiso.</p>
+      <div class="ctas">
+        <a class="btn btn-solar" href="#demo">Pedir la demo de 15 minutos</a>
+        <a class="btn btn-ghost-dark" href="#demo">Escribir a Diego</a>
+      </div>
+      <p class="fine">Caso ficticio con datos de muestra. Solaris no certifica el cumplimiento de ninguna norma ni sustituye a tu auditoría.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="dark">
+  <div class="wrap">
+    <span>Solaris · un producto de Illarium · Pamplona</span>
+    <nav aria-label="Legal"><a href="#demo">Aviso legal</a><a href="#demo">Privacidad</a><a href="#demo">Cookies</a></nav>
+  </div>
+</footer>
+
+<script>
+  // Datos literales de product/lib/seeds/agro.ts y product/lib/templates/agro.json (caso ficticio).
+  const FILE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>';
+  const CASES = [
+    {
+      ruleId: 'R-AGR-03', rule: 'Certificado sanitario en expediciones al anexo B',
+      manualSrc: 'Manual de calidad y exportación v3 · apartado 5 · pág. 8',
+      manual: 'Ninguna expedición a un país del anexo B se carga sin su certificado sanitario de exportación adjunto al expediente.',
+      mark: 'se carga sin su certificado sanitario de exportación',
+      docs: [{ src: 'Plan de expediciones de noviembre de 2026 · pág. 1', q: 'EXP-2611-07. Destino: Canadá (anexo B). Carga: 10/11/2026. Documentos: factura proforma y lista de bultos.' }],
+      action: 'Confirmar la carga al transportista', hold: 'Retenida hasta que firme: Responsable de exportación', ok: false
+    },
+    {
+      ruleId: 'R-AGR-02', rule: 'Ficha técnica al día con la especificación del cliente',
+      manualSrc: 'Manual de calidad y exportación v3 · apartados 3 y 4 · pág. 5',
+      manual: 'Cada ficha técnica se elabora contra la versión vigente de la especificación de la cadena; si la cadena publica una versión nueva, la referencia no se sirve hasta actualizar la ficha.',
+      mark: 'la referencia no se sirve hasta actualizar la ficha',
+      docs: [
+        { src: 'Fichas técnicas de producto · pág. 2', q: 'REF-101, pimiento asado en tiras 390 g. Elaborada conforme a la especificación de la Cadena Ficticia Norte, versión 3.' },
+        { src: 'Especificación de la Cadena Ficticia Norte v4 · pág. 1', q: 'Versión 4, publicada el 15/09/2026. Cambios respecto a la versión 3: nuevo límite de sodio por 100 g y declaración obligatoria del origen de la materia prima.' }
+      ],
+      action: 'Actualizar la ficha REF-101', hold: 'Pendiente de firma: Dirección de Calidad', ok: false
+    },
+    {
+      ruleId: 'R-AGR-01', rule: 'Certificados con margen para renovar',
+      manualSrc: 'Manual de calidad y exportación v3 · apartados 3 y 4 · pág. 5',
+      manual: 'Con menos de 30 días hasta la caducidad de un certificado, la Dirección de Calidad aprueba el inicio de la renovación y avisa a las cadenas que lo exigen.',
+      mark: 'la Dirección de Calidad aprueba el inicio de la renovación',
+      docs: [{ src: 'Registro de certificados y matriz de responsables · fila 1', q: 'IFS Food v8, nivel superior. Entidad: Certificadora Ficticia Iberia. Válido hasta el 22/11/2026. Auditoría de renovación: sin fecha solicitada.' }],
+      action: 'Iniciar la renovación y avisar a las cadenas', hold: 'Pendiente de firma: Dirección de Calidad', ok: false
+    },
+    {
+      ruleId: 'R-AGR-05', rule: 'Ningún dossier depende de una sola persona',
+      manualSrc: 'Manual de calidad y exportación v3 · apartado 7 · pág. 11',
+      manual: 'Cada dossier permanente tiene una persona responsable y una persona suplente que lo conoce y tiene acceso a toda su documentación.',
+      mark: 'una persona suplente que lo conoce',
+      docs: [{ src: 'Registro de certificados y matriz de responsables · fila 3', q: 'Certificación de denominación de origen. Consejo Regulador Ficticio. Responsable del dossier: Persona Ficticia G. Suplente: sin designar. Nota: Persona Ficticia G se jubila en 2027.' }],
+      action: 'Designar suplente del dossier', hold: 'Pendiente de firma: Gerencia', ok: false
+    },
+    {
+      ruleId: 'R-AGR-03', rule: 'Certificado sanitario en expediciones al anexo B',
+      manualSrc: 'Manual de calidad y exportación v3 · apartado 5 · pág. 8',
+      manual: 'Ninguna expedición a un país del anexo B se carga sin su certificado sanitario de exportación adjunto al expediente.',
+      mark: 'se carga sin su certificado sanitario de exportación',
+      docs: [{ src: 'Plan de expediciones de noviembre de 2026 · pág. 1', q: 'EXP-2611-03. Destino: México (anexo B). Carga: 06/11/2026. Documentos: certificado sanitario CSE-2611-03 adjunto.' }],
+      action: null, hold: 'Conforme: no hace falta ninguna firma', ok: true
+    }
+  ];
+
+  const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const marked = (text, mark) => {
+    const i = text.indexOf(mark);
+    if (i < 0) return esc(text);
+    return esc(text.slice(0, i)) + '<span class="hl">' + esc(mark) + '</span>' + esc(text.slice(i + mark.length));
+  };
+
+  const evid = document.getElementById('evid');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function render(c) {
+    evid.innerHTML =
+      '<p class="rule-line">Regla del manual · <span class="id">' + esc(c.ruleId) + '</span><strong>' + esc(c.rule) + '</strong></p>' +
+      '<div><p class="label">Lo que exige tu manual</p><div class="quote"><p class="src">' + FILE + esc(c.manualSrc) + '</p><q>' + marked(c.manual, c.mark) + '</q></div></div>' +
+      '<div><p class="label">Lo que dicen tus documentos</p>' +
+      c.docs.map((d) => '<div class="quote doc"><p class="src">' + FILE + esc(d.src) + '</p><q>' + esc(d.q) + '</q></div>').join('') +
+      '</div>' +
+      '<div class="action">' +
+      (c.action ? '<span class="fake-btn" aria-hidden="true">' + esc(c.action) + '</span>' : '') +
+      '<span class="hold ' + (c.ok ? 'ok' : 'wait') + '">' + esc(c.hold) + '</span></div>';
+    const hl = evid.querySelector('.hl');
+    if (hl) requestAnimationFrame(() => requestAnimationFrame(() => hl.classList.add('is-lit')));
+  }
+
+  document.querySelectorAll('.row').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (btn.getAttribute('aria-pressed') === 'true') return;
+      document.querySelectorAll('.row').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      const c = CASES[Number(btn.dataset.i)];
+      // En móvil la prueba queda debajo de la lista: se lleva a la vista para que se vea el cambio.
+      const stacked = window.matchMedia('(max-width: 760px)').matches;
+      const show = () => { if (stacked) evid.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' }); };
+      if (reduce) { render(c); show(); return; }
+      evid.classList.add('is-changing');
+      setTimeout(() => { render(c); evid.classList.remove('is-changing'); show(); }, 160);
+    });
+  });
+
+  // Inyecta el icono de documento en el estado inicial.
+  evid.querySelectorAll('.src').forEach((s) => s.insertAdjacentHTML('afterbegin', FILE));
+
+  // La barra de evidencia se enciende al entrar en pantalla.
+  const lit = document.querySelectorAll('.giro, .hl');
+  if (reduce || !('IntersectionObserver' in window)) {
+    lit.forEach((el) => el.classList.add('is-lit'));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-lit'); io.unobserve(e.target); } });
+    }, { threshold: 0.6 });
+    lit.forEach((el) => io.observe(el));
+  }
+</script>
+</body>
+</html>
